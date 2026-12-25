@@ -1,0 +1,68 @@
+@import 'variables';
+
+.jfCheckbox {
+  display: inline-flex;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  gap: 8px;
+}
+
+.jfCheckbox--checkmark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+
+  input[type=checkbox] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    background: transparent;
+    box-shadow: none;
+    &::before { content: none; }
+    &:focus-visible { outline: 2px solid var(--jfv-blue-300); outline-offset: 2px; }
+    appearance: none;
+    border: 2px solid var(--jfv-navy-100);
+    border-radius: 4px;
+    display: inline-flex;
+    flex-shrink: 0;
+    outline: 2px solid transparent;
+    outline-offset: 0;
+    margin: 0;
+    cursor: pointer;
+
+    &:checked,
+    &:indeterminate {
+      background-color: var(--jfv-blue-500);
+      border-color: var(--jfv-blue-500);
+    }
+  }
+
+  svg,
+  .jfCheckbox__icon {
+    position: absolute;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    fill: var(--jfv-white);
+    top: 0;
+    left: 0;
+  }
+}
+
+.jfCheckbox--label {
+  font-size: 14px;
+  color: var(--jfv-navy-700);
+}
+
+.jfCheckbox--error {
+  .jfCheckbox--checkmark input {
+    border-color: var(--jfv-red-500);
+  }
+}

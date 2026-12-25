@@ -1,0 +1,191 @@
+// Keep the same reading width and action sizes across the five WordPress builders.
+@mixin hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  align-content: safe center;
+  gap: clamp(32px, 5vw, 88px);
+  padding: 32px clamp(24px, 5vw, 96px);
+  box-sizing: border-box;
+  overflow: auto;
+
+  > :first-child {
+    width: 100%;
+    min-width: 0;
+    max-width: 614px;
+    padding: 0;
+    margin: 0;
+    gap: 20px;
+    h2, p { margin: 0; }
+  }
+  > :last-child:not(:first-child) {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    img { width: 100%; max-width: 640px; height: auto; object-fit: contain; }
+  }
+  @media (max-width: 782px) {
+    grid-template-columns: minmax(0, 1fr);
+    > :first-child { margin-inline: auto; }
+    > :last-child:not(:first-child) { display: none; }
+  }
+}
+
+@mixin primary-button-size {
+  min-height: 44px;
+  padding-inline: 16px;
+}
+
+@mixin hero-actions {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  > .jfButton { @include primary-button-size; width: auto; }
+  @media (max-width: 782px) {
+    > .jfButton { width: 100%; }
+  }
+}
+
+@mixin panel-insets {
+  padding-inline: 16px;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+}
+
+@mixin panel-footer {
+  position: relative;
+  flex-shrink: 0;
+  background: #292d3c;
+
+  > .widget-panel-actions {
+    @include panel-insets;
+    display: flex;
+    flex-direction: column;
+    // Match the scrollable panel's gutter without drawing a scrollbar here.
+    overflow: hidden;
+    padding-block: 16px;
+
+    > .jfButton { @include primary-button-size; width: 100%; }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20px 0 auto;
+    height: 20px;
+    background: linear-gradient(transparent, #292d3c);
+    pointer-events: none;
+  }
+}
+
+@mixin phone-frame {
+  box-sizing: border-box;
+  width: min(352px, 100%);
+  max-height: 720px;
+  border: 9px solid var(--jfv-navy-75);
+  border-radius: 40px;
+  background: #fff;
+  overflow: hidden;
+}
+
+@mixin builder-header($back, $title, $fullscreen) {
+  --widget-header-side: 88px;
+  display: grid;
+  grid-template-columns: var(--widget-header-side) minmax(0, 1fr) var(--widget-header-side);
+  align-items: center;
+  column-gap: 12px;
+
+  > #{$back} {
+    grid-area: 1 / 1;
+    justify-self: start;
+    max-inline-size: 100%;
+
+    .jfButton--text {
+      min-inline-size: 0;
+      padding-inline: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  > #{$title} {
+    grid-area: 1 / 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-inline-size: 0;
+
+    > .jfButton { flex-shrink: 0; }
+  }
+
+  > #{$fullscreen} {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+
+  @media (max-width: 359px) {
+    --widget-header-side: 40px;
+
+    > #{$back} {
+      inline-size: 100%;
+      padding-inline: 0;
+
+      // Keep the Back label in the accessible name without using title space.
+      .jfButton--text {
+        position: absolute;
+        clip-path: inset(50%);
+      }
+    }
+  }
+}
+
+@mixin widget-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  > :first-child {
+    min-width: 0;
+    margin: 0;
+    // Center the visible type, which sits below the system font's line-box midpoint.
+    padding-block-end: 0.18em;
+    color: var(--jfv-gray-400);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+
+    @media (max-width: 782px) {
+      font-size: 24px;
+    }
+  }
+
+  > :last-child { flex-shrink: 0; }
+}
+
+@mixin scrollable-widget-table {
+  table-layout: fixed;
+  min-width: 600px;
+
+  th:first-child { width: auto; }
+  th:nth-child(2), th:nth-child(3) { width: 156px; }
+  th:last-child { width: 112px; }
+
+  td > span { max-width: 100%; }
+  td > span > :is(img, svg) { flex-shrink: 0; }
+
+  .widget-table-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}

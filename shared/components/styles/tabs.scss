@@ -1,0 +1,31 @@
+@import 'variables';
+
+.jfTabs {
+  display: flex;
+  gap: 4px;
+  background-color: var(--jfv-navy-10);
+  padding: 4px;
+  border-radius: 8px;
+
+  .tab-button {
+    flex: 1;
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--jfv-navy-300);
+    transition: all 0.3s;
+
+    &.isActive {
+      background: var(--jfv-white);
+      color: var(--jfv-navy-700);
+      font-weight: 500;
+    }
+
+    &:hover:not(.isActive) {
+      color: var(--jfv-navy-500);
+    }
+  }
+}

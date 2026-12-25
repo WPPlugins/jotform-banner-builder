@@ -1,0 +1,50 @@
+@import 'variables';
+
+input[type='range'].jfRangeInput {
+  --jf-range-direction: to right;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  cursor: pointer;
+
+  &:dir(rtl) { --jf-range-direction: to left; }
+  &:disabled { cursor: default; opacity: .45; }
+
+  &::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(var(--jf-range-direction), var(--jfv-blue-500) var(--jf-range-progress), var(--jfv-gray-300) var(--jf-range-progress));
+  }
+  &::-moz-range-track {
+    height: 10px;
+    border-radius: 5px;
+    background: linear-gradient(var(--jf-range-direction), var(--jfv-blue-500) var(--jf-range-progress), var(--jfv-gray-300) var(--jf-range-progress));
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -6px;
+    border: 1px solid var(--jfv-blue-500);
+    border-radius: 50%;
+    background: var(--jfv-white);
+  }
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--jfv-blue-500);
+    border-radius: 50%;
+    background: var(--jfv-white);
+  }
+
+  @media (forced-colors: active) {
+    appearance: auto;
+  }
+}

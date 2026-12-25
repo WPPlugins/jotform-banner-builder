@@ -1,0 +1,64 @@
+{
+  "name": "jotform-banner-builder",
+  "version": "1.0.4",
+  "description": "Create and embed promotional banners with Jotform Banner Builder",
+  "private": true,
+  "targets": {
+    "build": {
+      "distDir": "./lib/app",
+      "outputFormat": "global",
+      "isLibrary": false,
+      "context": "browser",
+      "sourceMap": false
+    }
+  },
+  "type": "module",
+  "browser": {
+    "process": false,
+    "buffer": false
+  },
+  "alias": {
+    "react": {
+      "global": "React"
+    },
+    "react-dom": {
+      "global": "ReactDOM"
+    },
+    "@wordpress/element": {
+      "global": "wp.element"
+    },
+    "process": false,
+    "buffer": false
+  },
+  "scripts": {
+    "prebuild": "rimraf .parcel-cache && node -e \"require('node:fs').copyFileSync('node_modules/@jotform/shared-components/verify-consent.php', 'lib/verify-consent.php')\"",
+    "build": "parcel build src/app.js --target build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-2.0-or-later",
+  "dependencies": {
+    "@jotform/shared-components": "workspace:*",
+    "@wordpress/element": "^6.37.0",
+    "react": "18.3.0",
+    "react-dom": "18.3.0"
+  },
+  "devDependencies": {
+    "@parcel/config-default": "^2.16.4",
+    "@parcel/transformer-sass": "^2.16.4",
+    "parcel": "^2.16.4",
+    "rimraf": "^6.0.1"
+  },
+  "resolutions": {
+    "axios": "^1.7.9"
+  },
+  "engines": {
+    "pnpm": "9.7.1 || 8.3.1"
+  },
+  "packageManager": "pnpm@9.7.1",
+  "pnpm": {
+    "overrides": {
+      "axios": "^1.7.9"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+@use '@jotform/shared-components/styles/widget-layout' as layout;
+@import '@jotform/shared-components/styles/variables';
+
+#jotform-banner-builder-app, .jfModal, .jfDialog {
+  font-family: Circular, Helvetica, Arial, sans-serif;
+  *, *::after, *::before { box-sizing: border-box; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+}
+.jotform-banner-builder-shell {
+  height: min(768px, calc(100dvh - 128px));
+  min-height: 410px;
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--jfv-white);
+  color: var(--jfv-gray-400);
+  box-shadow: 0 16px 24px #545f6f29, 0 2px 8px #252d5b0a;
+  &.jotform-banner-builder-full {
+    margin: 0; min-height: 0; height: calc(100dvh - 16px);
+    position: fixed; inset: 8px; z-index: 99999; border-radius: 8px;
+  }
+  h2 { margin: 0; }
+  .jfButton:focus-visible { outline: 2px solid #309bff; outline-offset: 2px; }
+}
+.jotform-banner-builder-header {
+  @include layout.builder-header('.jotform-banner-builder-back', '.jotform-banner-builder-name', '.jotform-banner-builder-fullscreen');
+  flex-shrink: 0; padding: 16px; min-height: 72px; border-bottom: 1px solid var(--jfv-navy-50);
+  .jfButton { color: var(--jfv-navy-500); }
+  h2 { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--jfv-gray-400); font-size: 20px; font-weight: 400; line-height: 1.4; }
+}
+.jotform-banner-builder-error { color: #9d1717; padding: 8px 16px; text-align: center; }
+.jotform-banner-builder-hero {
+  @include layout.hero;
+  flex: 1;
+  > div { display: flex; flex-direction: column; }
+  h2 { color: var(--jfv-gray-400); font-size: 36px; font-weight: 700; line-height: 1.5; }
+  p { font-size: 18px; line-height: 1.5; color: var(--jfv-gray-300); }
+  > div > div { @include layout.hero-actions; }
+  .jotform-banner-builder-preview { height: min(480px, 57vh); border-radius: 12px; background: #f3f3fe; }
+}
+.jotform-banner-builder-body { display: flex; position: relative; min-height: 0; flex: 1; }
+.jotform-banner-builder-panel {
+  flex: none; width: min(400px,45%); min-height: 0; background: #292d3c; color: #fff;
+  display: flex; flex-direction: column; z-index: 2;
+  &[hidden] { display: none; }
+  .jfButton--secondary.jfButton--outline {
+    color: white;
+    &:hover, &:focus-visible { background: #434a60; }
+  }
+  > header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0; padding: 12px 16px; gap: 12px; min-height: 64px;
+    border-bottom: 1px solid var(--jfv-gray-500);
+    h2 { color: var(--jfv-white); font-size: 20px; font-weight: 600; line-height: 1.4; }
+    p { color: var(--jfv-gray-200); font-size: 12px; line-height: 1.4; margin: 4px 0 0; }
+  }
+  small { color: var(--jfv-gray-200); font-size: 12px; line-height: 1.5; display: block; }
+  footer { @include layout.panel-footer; }
+  &.jotform-banner-builder-styles > header { min-height: 56px; padding-block: 10px; border-bottom: 0; }
+
+}
+.jotform-banner-builder-scroll {
+  @include layout.panel-insets;
+  min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding-block: 16px 24px;
+  fieldset { display: flex; flex-direction: column; gap: 24px; margin: 0; padding: 0 0 16px; min-width: 0; border: none; }
+}
+.jotform-banner-builder-grid {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 18px;
+  button {
+    position: relative; display: flex; flex-direction: column;
+    overflow: hidden; padding: 0; border: 2px solid transparent; border-radius: 8px;
+    color: white; font: inherit; text-align: left; background: #434a60;
+    &:hover { border-color: #8e9ac6; }
+    &:focus-visible, &[aria-pressed=true] { border-color: #0075e3; outline: 0; }
+    > span { display: block; width: 100%; aspect-ratio: 176 / 120; }
+    img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    strong { display: flex; align-items: center; padding: 8px 12px; min-height: 56px; font-weight: 400; line-height: 20px; font-size: 12px; }
+    em {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      background: #0a1551a3; opacity: 0; pointer-events: none;
+      span { padding: 8px 14px; background: #0a1551bf; border-radius: 32px; font: 12px/16px Circular, Helvetica, sans-serif; }
+    }
+    &:hover em, &:focus-visible em, &[aria-pressed=true] em { opacity: 1; }
+  }
+}
+.jotform-banner-builder-retry, .jotform-banner-builder-image { display: grid; gap: 12px; }
+.jotform-banner-builder-image img { width: 100%; max-height: 156px; object-fit: contain; }
+.jotform-banner-builder-row { display: flex; align-items: center; gap: 10px; }
+.jotform-banner-builder-choices { display: flex; gap: 8px; width: 100%; }
+.jotform-banner-builder-choice {
+  flex: 1 1 0; min-width: 0; border: 1px solid var(--jfv-gray-400); border-radius: 4px;
+  > label { display: flex; width: 100%; min-height: 40px; padding: 8px; }
+}
+.jotform-banner-builder-range { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.jotform-banner-builder-range output { flex-shrink: 0; color: var(--jfv-white); font-size: 14px; line-height: 20px; }
+.jotform-banner-builder-range input[type='range'] { min-width: 0; }
+.jotform-banner-builder-preview {
+  flex: 1; min-width: 0; position: relative; display: flex;
+  align-items: center; justify-content: center; background: #f1f1f4;
+  .jotform-banner-builder-device { position: absolute; top: 24px; right: 24px; background: var(--jfv-white); color: var(--jfv-navy-500); z-index: 1; box-shadow: 0 4px 6px -1px #0000001a; }
+}
+.jotform-banner-builder-frame {
+  width: 100%; height: 100%; min-width: 0;
+  // When isolated frames need DPR compensation, Chromium can stop painting at
+  // 1.3 viewport lengths (416px at 320px). Bound the layout viewport before
+  // expansion so the renderer wraps within the painted area at its own font size.
+  // Normal frames have no compensation variable and retain their full width.
+  max-width: calc(130vw / var(--widget-frame-scale, 1));
+  max-height: calc(130dvh / var(--widget-frame-scale, 1));
+  &.phone { @include layout.phone-frame; height: calc(100% - 32px); max-height: min(720px, 130dvh / var(--widget-frame-scale, 1)); }
+  iframe { width: 100%; height: 100%; display: block; border: 0; }
+}
+.jotform-banner-builder-field {
+  min-width: 0; display: flex; flex-direction: column; gap: 8px;
+  .jotform-banner-builder-control { min-width: 0; }
+  .jotform-banner-builder-control-row { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+  .jfFormLabel { min-width: 0; line-height: 1.4; }
+  .widgets-toggle { flex-shrink: 0; }
+  .jotform-banner-builder-counter { display: flex; justify-content: space-between; gap: 6px; }
+  .jfTextarea-container { color: var(--jfv-white); background: #434a60; border-color: #4b5265; }
+  .jfInputColor input { padding-right: 36px; }
+  .jfSelect select { max-width: none; }
+  :is(input, textarea, select):focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+}
+.jotform-banner-builder-group { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(145px,100%),1fr)); gap: 16px; }
+.jotform-banner-builder-widgets {
+  display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; max-width: 1200px;
+  margin-inline: auto; padding: clamp(12px,3vw,32px); gap: 16px;
+  header { @include layout.widget-list-header; }
+  > div { min-height: 0; overflow: auto; max-height: 480px; border-radius: 4px; box-shadow: 0 10px 15px -3px #0000001a; }
+  table { width: 100%; min-width: 448px; border-collapse: collapse; text-align: left; font-size: 14px; }
+  thead { position: sticky; top: 0; z-index: 1; }
+  th { padding: 16px 12px; background: var(--jfv-navy-25); color: var(--jfv-gray-500); font-weight: 700; }
+  th:first-child { width: 40%; }
+  th:nth-child(2), th:nth-child(3) { width: 240px; }
+  th:last-child { width: 112px; text-align: center; }
+  td { padding: 16px 12px; overflow-wrap: anywhere; border-top: 1px solid var(--jfv-navy-75); }
+  td:last-child .jotform-banner-builder-row { justify-content: center; gap: 8px; }
+  th button, .jotform-banner-builder-cell { display: inline-flex; align-items: center; gap: 8px; }
+  .jotform-banner-builder-cell { max-width: 100%; }
+  .jotform-banner-builder-cell > svg, th button svg { flex: none; }
+  .jotform-banner-builder-cell img { width: 32px; height: 32px; flex-shrink: 0; }
+  .widget-table-text { min-width: 0; overflow-wrap: anywhere; }
+  .jotform-banner-builder-inactive { color: var(--jfv-gray-300); img { filter: grayscale(1); opacity: .6; } }
+  th button { font: inherit; color: inherit; border: 0; padding: 4px; background: transparent; }
+}
+body.toplevel_page_jotform-banner-builder .jfModal,
+body.toplevel_page_jotform-banner-builder .jfDialog { z-index: 100010 !important; }
+body.toplevel_page_jotform-banner-builder .jfModal {
+  .jfModal--close .jfButton {
+    color: #343c6a;
+    &:hover, &:focus { color: #343c6a; }
+    &:focus-visible { outline: 2px solid #0075e3; outline-offset: 2px; }
+  }
+  .jfModal--title, .jfModal--actions { flex-shrink: 0; }
+  .jfModal--body { min-height: 0; }
+}
+.jotform-banner-builder-embed-modal {
+  .jotform-banner-builder-code {
+    padding: 16px; border-radius: 4px; overflow-x: auto;
+    background: var(--jfv-navy-700); color: var(--jfv-white);
+    code {
+      padding: 0; margin: 0; background: transparent; color: inherit;
+      word-break: break-word; font-size: 14px; line-height: 20px;
+    }
+  }
+  .jotform-banner-builder-embed-platform {
+    margin: 20px 0 8px; color: var(--jfv-navy-700);
+    font-size: 14px; font-weight: 600; line-height: 20px;
+  }
+  .jotform-banner-builder-embed-instructions {
+    display: flex; flex-direction: column; gap: 12px;
+    max-height: 240px; margin: 0; padding: 16px; border-radius: 4px;
+    background: var(--jfv-navy-25); overflow: auto; list-style: none;
+    li { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-size: 14px; }
+    li > span {
+      display: flex; align-items: center; justify-content: center;
+      flex: 0 0 24px; height: 24px; color: var(--jfv-navy-400);
+      font-size: 13px; font-weight: 500; line-height: 20px;
+    }
+    li > div { color: var(--jfv-navy-500); line-height: 20px; }
+    strong { font-weight: 600; }
+  }
+}
+@media (max-width: 480px) {
+  body.toplevel_page_jotform-banner-builder .jfModal {
+    .jfModal--title, .jfModal--body, .jfModal--actions { padding: 20px; }
+    .jfModal--title { padding-right: 72px; }
+  }
+}
+.jfMenu-panel, .jfInputColor--popover, .jfDateTimePicker__popper { z-index: 100005 !important; }
+@media (max-width: 1023px) {
+  .jotform-banner-builder-hero h2 { font-size: 24px; }
+}
+@media (max-width: 782px) {
+  .jotform-banner-builder-hero { text-align: left; }
+  .jotform-banner-builder-panel {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    > header h2 { font-size: 16px; }
+    &.jotform-banner-builder-styles > header { min-height: 40px; padding-block: 4px; }
+  }
+  .jotform-banner-builder-body:has(.jotform-banner-builder-panel:not([hidden])) > .jotform-banner-builder-preview { visibility: hidden; }
+  .jotform-banner-builder-header { min-height: 64px; h2 { font-size: 16px; } }
+  .jotform-banner-builder-widgets table { @include layout.scrollable-widget-table; }
+  .jotform-banner-builder-panel :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) { font-size: 16px; }
+}

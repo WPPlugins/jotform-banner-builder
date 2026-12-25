@@ -1,0 +1,216 @@
+@import 'variables';
+
+.jfRadiusSelector {
+  --radius-tile-background: var(--jfv-navy-25);
+  --radius-shape-background: var(--jfv-navy-300);
+  --radius-label-color: var(--jfv-navy-500);
+  --radius-focus-color: var(--jfv-blue-500);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 112px));
+  justify-content: space-between;
+  gap: 8px;
+
+  &--dark {
+    --radius-tile-background: var(--jfv-gray-500);
+    --radius-shape-background: var(--jfv-gray-300);
+    --radius-label-color: var(--jfv-gray-100);
+    --radius-focus-color: var(--jfv-blue-300);
+  }
+
+  & > &__option.jfButton {
+    align-items: flex-start;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    white-space: normal;
+
+    &, &:hover, &:focus { background: transparent; }
+    &:focus-visible { outline-color: var(--radius-focus-color); outline-offset: 2px; }
+
+    .jfButton--text {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      color: var(--radius-label-color);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__tile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    box-sizing: border-box;
+    height: 88px;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--radius-tile-background);
+  }
+
+  &__preview {
+    display: block;
+    width: 64px;
+    max-width: 100%;
+    height: 40px;
+    background: var(--radius-shape-background);
+  }
+
+  &__option[aria-pressed='true'] &__tile { background: var(--jfv-blue-500); }
+  &__option[aria-pressed='true'] &__preview { background: var(--jfv-white); }
+}
+
+.jfCollectionEditor {
+  --collection-row-gap: 8px;
+  min-width: 0;
+  ol { position: relative; margin: 0 0 8px; padding: 0; list-style: none; }
+  li + li { margin-top: var(--collection-row-gap); }
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  ol.is-sorting {
+    --collection-row-shift: calc(var(--collection-drag-height) + var(--collection-row-gap));
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block-start: var(--collection-slot-top);
+      inset-inline: 26px 0;
+      box-sizing: border-box;
+      height: var(--collection-drag-height);
+      border: 2px dashed var(--jfv-blue-300);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .is-shifted-up { transform: translateY(calc(-1 * var(--collection-row-shift))); }
+    .is-shifted-down { transform: translateY(var(--collection-row-shift)); }
+    .is-dragging { position: relative; z-index: 1; transform: translateY(var(--collection-drag-y)); }
+    .is-dragging .jfCollectionEditor__card {
+      outline: 1px solid var(--jfv-blue-300);
+      box-shadow: 0 8px 24px #0a155152;
+    }
+    .jfCollectionEditor__actions { visibility: hidden; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .jfCollectionEditor__row:not(.is-dragging) { transition: transform 150ms ease-out; }
+    }
+  }
+  .jfCollectionEditor__handle.jfButton {
+    width: 20px;
+    height: 32px;
+    min-height: 32px;
+    aspect-ratio: auto;
+    background-color: transparent;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &:active { cursor: grabbing; }
+    &:disabled { opacity: .45; }
+    .jfButton--icon { width: auto; height: auto; pointer-events: none; }
+    img { display: block; max-width: none; }
+  }
+  &__card {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 56px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background: var(--jfv-navy-25);
+  }
+  &__name {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  &__label, &__description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 16px;
+  }
+  &__label { font-size: 14px; font-weight: 500; }
+  &__description { font-size: 12px; }
+  &__primary { font-size: 11px; font-weight: 400; opacity: .75; }
+  &__actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+
+    .jfButton.jfButton--icon-only { width: 32px; height: 32px; min-height: 32px; padding: 0; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &__row:not(:hover):not(:focus-within) &__actions { opacity: 0; pointer-events: none; }
+  }
+  &__footer { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+  &__count { margin-inline-end: auto; flex-shrink: 0; font-size: 12px; }
+  &__detail > .jfButton { margin-bottom: 16px; }
+
+  &--dark &__card {
+    color: var(--jfv-white);
+    background: var(--jfv-gray-500);
+  }
+  &--dark &__description { color: var(--jfv-navy-50); }
+}
+
+.jfCollectionEditor--dark {
+  color: var(--jfv-gray-100);
+  .jfButton:focus-visible { outline-color: var(--jfv-blue-300); outline-offset: 2px; }
+  .jfButton--secondary.jfButton--outline,
+  .jfButton--secondary.jfButton--ghost {
+    color: var(--jfv-white);
+    border-color: var(--jfv-gray-300);
+    &:hover { background: var(--jfv-gray-500); color: var(--jfv-white); }
+  }
+  .jfButton:disabled {
+    opacity: 1;
+    color: var(--jfv-gray-200);
+    background: var(--jfv-gray-500);
+    border-color: var(--jfv-gray-400);
+  }
+}
+
+.jfPlaceSearch {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__status, small { font-size: 12px; line-height: 18px; }
+  &__status:empty { display: none; }
+  &__results {
+    max-height: 240px;
+    overflow-y: auto;
+    border: 1px solid var(--jfv-gray-400);
+    border-radius: 4px;
+
+    .jfButton {
+      width: 100%;
+      height: auto;
+      min-height: 40px;
+      padding: 10px 12px;
+      justify-content: flex-start;
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .jfButton--text { padding: 0; }
+    .jfButton + .jfButton { border-top: 1px solid var(--jfv-gray-400); border-radius: 0; }
+  }
+  &--dark { color: var(--jfv-gray-200); }
+}

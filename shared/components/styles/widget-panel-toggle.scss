@@ -1,0 +1,50 @@
+.jfWidgetPanelToggle.jfButton.jfButton--icon-only {
+  --panel-toggle-size: 40px;
+  --panel-toggle-icon-size: 20px;
+  width: var(--panel-toggle-size);
+  height: var(--panel-toggle-size);
+  min-height: var(--panel-toggle-size);
+  transition-property: background-color, color;
+
+  &:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+
+  .jfButton--icon {
+    &, svg { width: var(--panel-toggle-icon-size); height: var(--panel-toggle-icon-size); }
+  }
+
+  @media (max-width: 767px) {
+    --panel-toggle-size: 32px;
+    --panel-toggle-icon-size: 16px;
+  }
+}
+
+.jfWidgetPanelToggle--opener.jfButton {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline-start: 16px;
+  z-index: 1;
+  transition-duration: 200ms;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: inherit;
+    pointer-events: none;
+    animation: widget-panel-pulse 2s infinite;
+  }
+
+  &::after { animation-delay: .5s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before { animation: none; opacity: .08; transform: scale(1.5); }
+    &::after { display: none; }
+  }
+}
+
+@keyframes widget-panel-pulse {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.5); }
+}

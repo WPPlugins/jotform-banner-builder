@@ -1,0 +1,1075 @@
+[
+  {
+    "title": "Content",
+    "fields": [
+      {
+        "name": "show_badge",
+        "type": "toggle",
+        "label": "Badge",
+        "subLabel": "Show a short label above the main message.",
+        "default": true,
+        "fields": [
+          {
+            "name": "badge_text",
+            "type": "text",
+            "label": "Badge text",
+            "emptyWarningText": "The badge is hidden while this field is empty. Add text to show it.",
+            "hideLabel": true,
+            "default": "Limited time",
+            "placeholder": "Limited time",
+            "maxLength": 30
+          }
+        ]
+      },
+      {
+        "name": "show_heading",
+        "type": "toggle",
+        "label": "Heading",
+        "subLabel": "Show the primary banner headline.",
+        "default": true,
+        "fields": [
+          {
+            "name": "heading_text",
+            "type": "text",
+            "label": "Heading text",
+            "emptyWarningText": "The heading is hidden while this field is empty. Add text to show it.",
+            "hideLabel": true,
+            "default": "Top 10 goods!",
+            "placeholder": "Top 10 goods!",
+            "maxLength": 100
+          }
+        ]
+      },
+      {
+        "name": "show_body",
+        "type": "toggle",
+        "label": "Description",
+        "subLabel": "Show supporting promotional copy.",
+        "default": true,
+        "fields": [
+          {
+            "name": "body_text",
+            "type": "textarea",
+            "label": "Description",
+            "emptyWarningText": "The description is hidden while this field is empty. Add text to show it.",
+            "hideLabel": true,
+            "default": "Discount 20% today",
+            "placeholder": "Discount 20% today",
+            "rows": 3,
+            "maxLength": 300
+          }
+        ]
+      },
+      {
+        "name": "clickable_banner",
+        "type": "toggle",
+        "label": "Clickable banner",
+        "subLabel": "Make the whole banner open a link when visitors click empty space.",
+        "default": false,
+        "fields": [
+          {
+            "name": "banner_url",
+            "type": "url",
+            "label": "Banner link",
+            "default": "https://www.jotform.com/",
+            "placeholder": "https://www.jotform.com/"
+          }
+        ]
+      },
+      {
+        "name": "show_cta",
+        "type": "toggle",
+        "label": "CTA button",
+        "subLabel": "Show a primary action button in the banner.",
+        "default": true,
+        "fields": [
+          {
+            "name": "cta_text",
+            "type": "text",
+            "label": "Button text",
+            "emptyWarningText": "The CTA button is hidden while this field is empty. Add text to show it.",
+            "default": "See now",
+            "placeholder": "See now",
+            "maxLength": 30
+          },
+          {
+            "name": "cta_url",
+            "type": "url",
+            "label": "Button link",
+            "default": "https://www.jotform.com/",
+            "placeholder": "https://www.jotform.com/"
+          }
+        ]
+      },
+      {
+        "name": "show_text_link",
+        "type": "toggle",
+        "label": "Text link",
+        "subLabel": "Add a secondary text link below the copy.",
+        "default": false,
+        "fields": [
+          {
+            "name": "text_link_label",
+            "type": "text",
+            "label": "Link text",
+            "emptyWarningText": "The text link is hidden while this field is empty. Add text to show it.",
+            "default": "Learn more",
+            "placeholder": "Learn more",
+            "maxLength": 30
+          },
+          {
+            "name": "text_link_url",
+            "type": "url",
+            "label": "Link URL",
+            "default": "https://www.jotform.com/",
+            "placeholder": "https://www.jotform.com/"
+          }
+        ]
+      },
+      {
+        "name": "show_coupon",
+        "type": "toggle",
+        "label": "Coupon",
+        "subLabel": "Display a copy-ready coupon code.",
+        "default": false,
+        "fields": [
+          {
+            "type": "shrinkedGroup",
+            "name": "couponTextFields",
+            "fields": [
+              {
+                "name": "coupon_label",
+                "type": "text",
+                "label": "Label",
+                "default": "Use code",
+                "placeholder": "Use code",
+                "maxLength": 20
+              },
+              {
+                "name": "coupon_code",
+                "type": "text",
+                "label": "Code",
+                "emptyWarningText": "The coupon is hidden while this field is empty. Add a code to show it.",
+                "default": "SAVE20",
+                "placeholder": "SAVE20",
+                "maxLength": 20
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "show_timer",
+        "type": "toggle",
+        "label": "Timer",
+        "subLabel": "Show a countdown for limited-time campaigns.",
+        "default": false,
+        "fields": [
+          {
+            "name": "timer_label",
+            "type": "text",
+            "label": "Timer label",
+            "default": "Offer ends in",
+            "placeholder": "Offer ends in",
+            "maxLength": 30
+          },
+          {
+            "type": "shrinkedGroup",
+            "name": "timerEndFields",
+            "fields": [
+              {
+                "name": "timer_end_date",
+                "type": "date",
+                "label": "End date",
+                "default": null,
+                "placeholder": "2026-12-22"
+              },
+              {
+                "name": "timer_end_time",
+                "type": "time",
+                "label": "End time",
+                "default": "23:59",
+                "placeholder": "23:59"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "show_form",
+        "type": "toggle",
+        "label": "Email",
+        "subLabel": "Embed an email section inside the banner",
+        "default": false
+      }
+    ]
+  },
+  {
+    "title": "Style",
+    "fields": [
+      {
+        "name": "template_style",
+        "type": "select",
+        "label": "Theme",
+        "subLabel": "Choose a starting composition inspired by common banner use cases.",
+        "options": [
+          {
+            "value": "simple",
+            "label": "Simple Banner",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Limited time",
+              "show_heading": true,
+              "heading_text": "Top 10 goods!",
+              "show_body": true,
+              "body_text": "Discount 20% today",
+              "show_cta": true,
+              "cta_text": "See now",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": false,
+              "coupon_label": "Use code",
+              "coupon_code": "SAVE20",
+              "show_timer": false,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "image",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#1D4ED8",
+              "gradient_end_color": "#F97316",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_left"
+            }
+          },
+          {
+            "value": "vertical",
+            "label": "Vertical",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Limited time",
+              "show_heading": true,
+              "heading_text": "Top 10 goods!",
+              "show_body": true,
+              "body_text": "Discount 20% today",
+              "show_cta": true,
+              "cta_text": "See now",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": false,
+              "coupon_label": "Use code",
+              "coupon_code": "SAVE20",
+              "show_timer": false,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "gradient",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#111827",
+              "gradient_end_color": "#2563EB",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_center"
+            }
+          },
+          {
+            "value": "video_background",
+            "label": "Video Background",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Limited time",
+              "show_heading": true,
+              "heading_text": "Launch week starts now",
+              "show_body": true,
+              "body_text": "Use a video background for high-impact campaign messages.",
+              "show_cta": true,
+              "cta_text": "Watch preview",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": false,
+              "coupon_label": "Use code",
+              "coupon_code": "SAVE20",
+              "show_timer": false,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "video",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#1D4ED8",
+              "gradient_end_color": "#F97316",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_center"
+            }
+          },
+          {
+            "value": "social",
+            "label": "Social Media",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Social update",
+              "show_heading": true,
+              "heading_text": "Follow our latest campaign",
+              "show_body": true,
+              "body_text": "Send visitors to your newest post, channel, or community.",
+              "show_cta": true,
+              "cta_text": "See now",
+              "show_text_link": true,
+              "text_link_label": "View channel",
+              "show_coupon": false,
+              "coupon_label": "Use code",
+              "coupon_code": "SAVE20",
+              "show_timer": false,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "gradient",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#2563EB",
+              "gradient_end_color": "#EC4899",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_left"
+            }
+          },
+          {
+            "value": "webinar",
+            "label": "Webinar Announcement",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Webinar",
+              "show_heading": true,
+              "heading_text": "Join our live product demo",
+              "show_body": true,
+              "body_text": "Reserve your seat and learn how to launch campaigns faster.",
+              "show_cta": true,
+              "cta_text": "Register now",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": false,
+              "coupon_label": "Use code",
+              "coupon_code": "SAVE20",
+              "show_timer": true,
+              "show_form": true,
+              "show_branding": false,
+              "background_type": "gradient",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#1D4ED8",
+              "gradient_end_color": "#7C3AED",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_left"
+            }
+          },
+          {
+            "value": "product",
+            "label": "Product",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Limited time",
+              "show_heading": true,
+              "heading_text": "Meet the new collection",
+              "show_body": true,
+              "body_text": "Promote a launch, collection, or waitlist with focused campaign copy.",
+              "show_cta": true,
+              "cta_text": "Explore collection",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": false,
+              "coupon_label": "Use code",
+              "coupon_code": "SAVE20",
+              "show_timer": false,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "color",
+              "background_color": "#0F172A",
+              "gradient_start_color": "#1D4ED8",
+              "gradient_end_color": "#F97316",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_left"
+            }
+          },
+          {
+            "value": "restaurant",
+            "label": "New Restaurant Menu",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "New menu",
+              "show_heading": true,
+              "heading_text": "New brunch menu",
+              "show_body": true,
+              "body_text": "Fresh weekend dishes are available every Saturday and Sunday.",
+              "show_cta": true,
+              "cta_text": "View menu",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": false,
+              "coupon_label": "Use code",
+              "coupon_code": "SAVE20",
+              "show_timer": false,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "image",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#1D4ED8",
+              "gradient_end_color": "#F97316",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_left"
+            }
+          },
+          {
+            "value": "travel",
+            "label": "Travel Discount",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Travel deal",
+              "show_heading": true,
+              "heading_text": "Save on your next getaway",
+              "show_body": true,
+              "body_text": "Book selected destinations with a limited-time discount.",
+              "show_cta": true,
+              "cta_text": "Book now",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": true,
+              "coupon_label": "Code",
+              "coupon_code": "TRAVEL20",
+              "show_timer": false,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "image",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#1D4ED8",
+              "gradient_end_color": "#F97316",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_left"
+            }
+          },
+          {
+            "value": "holiday",
+            "label": "Holiday Sale",
+            "applyValues": {
+              "show_badge": true,
+              "badge_text": "Holiday sale",
+              "show_heading": true,
+              "heading_text": "Holiday offers are live",
+              "show_body": true,
+              "body_text": "Give visitors a seasonal reason to act today.",
+              "show_cta": true,
+              "cta_text": "Get the offer",
+              "show_text_link": false,
+              "text_link_label": "Learn more",
+              "show_coupon": true,
+              "coupon_label": "Use code",
+              "coupon_code": "HOLIDAY",
+              "show_timer": true,
+              "show_form": false,
+              "show_branding": false,
+              "background_type": "gradient",
+              "background_color": "#1D4ED8",
+              "gradient_start_color": "#991B1B",
+              "gradient_end_color": "#047857",
+              "gradient_direction": 135,
+              "background_image_url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+              "background_video_url": "",
+              "heading_color": "#FFFFFF",
+              "body_color": "#FFFFFF",
+              "button_style": "filled",
+              "button_color": "#FFFFFF",
+              "button_text_color": "#0F172A",
+              "badge_color": "rgba(255, 255, 255, 0.18)",
+              "badge_text_color": "#FFFFFF",
+              "coupon_background_color": "#FFFFFF",
+              "coupon_text_color": "#0F172A",
+              "content_alignment": "top_left"
+            }
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "default": "simple"
+      },
+      {
+        "name": "background_type",
+        "type": "select",
+        "label": "Background type",
+        "subLabel": "Choose a color, gradient, image, or video background.",
+        "options": [
+          {
+            "value": "color",
+            "label": "Color"
+          },
+          {
+            "value": "gradient",
+            "label": "Gradient"
+          },
+          {
+            "value": "image",
+            "label": "Image"
+          },
+          {
+            "value": "video",
+            "label": "Video",
+            "applyValues": {
+              "background_video_url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+            }
+          }
+        ],
+        "default": "image"
+      },
+      {
+        "type": "shrinkedGroup",
+        "name": "backgroundColorFields",
+        "renderIf": "background_type",
+        "renderIfOneOf": [
+          "color",
+          "gradient"
+        ],
+        "renderIfAll": [
+          {
+            "field": "template_style",
+            "value": "custom",
+            "defaultValue": "simple"
+          }
+        ],
+        "fields": [
+          {
+            "name": "background_color",
+            "type": "color",
+            "label": "Color",
+            "renderIf": "background_type",
+            "renderIfValue": "color",
+            "default": "#1D4ED8"
+          },
+          {
+            "name": "gradient_start_color",
+            "type": "color",
+            "label": "Gradient start",
+            "renderIf": "background_type",
+            "renderIfValue": "gradient",
+            "default": "#1D4ED8"
+          },
+          {
+            "name": "gradient_end_color",
+            "type": "color",
+            "label": "Gradient end",
+            "renderIf": "background_type",
+            "renderIfValue": "gradient",
+            "default": "#F97316"
+          },
+          {
+            "name": "gradient_direction",
+            "type": "range",
+            "label": "Gradient direction",
+            "subLabel": "Rotate the gradient angle.",
+            "renderIf": "background_type",
+            "renderIfValue": "gradient",
+            "min": 0,
+            "max": 360,
+            "step": 5,
+            "unit": "deg",
+            "default": 135
+          }
+        ]
+      },
+      {
+        "name": "background_image_url",
+        "type": "mediaSource",
+        "mediaKind": "image",
+        "label": "Background image",
+        "subLabel": "Upload an image or use a public image URL as the banner background.",
+        "renderIf": "background_type",
+        "renderIfValue": "image",
+        "default": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+        "placeholder": "https://example.com/banner.jpg"
+      },
+      {
+        "name": "background_video_url",
+        "type": "mediaSource",
+        "mediaKind": "video",
+        "label": "Video URL",
+        "subLabel": "Paste a public YouTube or Vimeo URL for a silent video background.",
+        "renderIf": "background_type",
+        "renderIfValue": "video",
+        "default": "",
+        "placeholder": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      },
+      {
+        "name": "background_brightness",
+        "type": "range",
+        "label": "Brightness",
+        "subLabel": "Darken or lighten image and video backgrounds.",
+        "renderIfOneOf": [
+          "image",
+          "video"
+        ],
+        "renderIf": "background_type",
+        "min": 20,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 72
+      },
+      {
+        "type": "shrinkedGroup",
+        "name": "textColorFields",
+        "renderIfAll": [
+          {
+            "field": "template_style",
+            "value": "custom",
+            "defaultValue": "simple"
+          }
+        ],
+        "fields": [
+          {
+            "name": "heading_color",
+            "type": "color",
+            "label": "Heading color",
+            "renderIf": "show_heading",
+            "default": "#FFFFFF"
+          },
+          {
+            "name": "body_color",
+            "type": "color",
+            "label": "Text color",
+            "renderIf": "show_body",
+            "default": "#FFFFFF"
+          }
+        ]
+      },
+      {
+        "name": "button_style",
+        "type": "radio",
+        "label": "Button style",
+        "subLabel": "Use a filled or outline call-to-action button.",
+        "renderIf": "show_cta",
+        "renderIfAll": [
+          {
+            "field": "template_style",
+            "value": "custom",
+            "defaultValue": "simple"
+          }
+        ],
+        "options": [
+          {
+            "value": "filled",
+            "label": "Filled"
+          },
+          {
+            "value": "outline",
+            "label": "Outline"
+          }
+        ],
+        "default": "filled"
+      },
+      {
+        "type": "shrinkedGroup",
+        "name": "buttonColorFields",
+        "renderIf": "show_cta",
+        "renderIfAll": [
+          {
+            "field": "template_style",
+            "value": "custom",
+            "defaultValue": "simple"
+          }
+        ],
+        "fields": [
+          {
+            "name": "button_color",
+            "type": "color",
+            "label": "Background",
+            "default": "#FFFFFF"
+          },
+          {
+            "name": "button_text_color",
+            "type": "color",
+            "label": "Text",
+            "default": "#0F172A"
+          }
+        ]
+      },
+      {
+        "type": "shrinkedGroup",
+        "name": "badgeStyleFields",
+        "renderIf": "show_badge",
+        "renderIfAll": [
+          {
+            "field": "template_style",
+            "value": "custom",
+            "defaultValue": "simple"
+          }
+        ],
+        "fields": [
+          {
+            "name": "badge_color",
+            "type": "color",
+            "label": "Badge background",
+            "default": "rgba(255, 255, 255, 0.18)"
+          },
+          {
+            "name": "badge_text_color",
+            "type": "color",
+            "label": "Badge text",
+            "default": "#FFFFFF"
+          }
+        ]
+      },
+      {
+        "type": "shrinkedGroup",
+        "name": "couponStyleFields",
+        "renderIf": "show_coupon",
+        "renderIfAll": [
+          {
+            "field": "template_style",
+            "value": "custom",
+            "defaultValue": "simple"
+          }
+        ],
+        "fields": [
+          {
+            "name": "coupon_background_color",
+            "type": "color",
+            "label": "Coupon background",
+            "default": "#FFFFFF"
+          },
+          {
+            "name": "coupon_text_color",
+            "type": "color",
+            "label": "Coupon text",
+            "default": "#0F172A"
+          }
+        ]
+      },
+      {
+        "name": "border_radius",
+        "type": "radiusSelector",
+        "label": "Corner radius",
+        "subLabel": "Choose one of the preset banner and button corner styles.",
+        "options": [
+          {
+            "value": 0,
+            "label": "Square",
+            "shape": "square"
+          },
+          {
+            "value": 12,
+            "label": "Rounded",
+            "shape": "rounded"
+          },
+          {
+            "value": 24,
+            "label": "Circular",
+            "shape": "circular"
+          }
+        ],
+        "default": 12
+      },
+      {
+        "name": "show_branding",
+        "type": "toggle",
+        "label": "Jotform branding",
+        "subLabel": "Show Jotform branding in the widget",
+        "default": false
+      },
+      {
+        "name": "font_family_enabled",
+        "type": "toggle",
+        "label": "Font",
+        "subLabel": "Pick a custom font for this widget. When off, the site font is used.",
+        "default": false,
+        "fields": [
+          {
+            "name": "font_family",
+            "type": "fontFamilySelector",
+            "label": "",
+            "hideLabel": true,
+            "options": [
+              {
+                "value": "site",
+                "label": "Site font",
+                "fontFamily": "inherit"
+              },
+              {
+                "value": "system",
+                "label": "System",
+                "fontFamily": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+              },
+              {
+                "value": "Inter",
+                "label": "Inter",
+                "fontFamily": "'Inter', sans-serif"
+              },
+              {
+                "value": "Roboto",
+                "label": "Roboto",
+                "fontFamily": "'Roboto', sans-serif"
+              },
+              {
+                "value": "Open Sans",
+                "label": "Open Sans",
+                "fontFamily": "'Open Sans', sans-serif"
+              },
+              {
+                "value": "Lato",
+                "label": "Lato",
+                "fontFamily": "'Lato', sans-serif"
+              },
+              {
+                "value": "Montserrat",
+                "label": "Montserrat",
+                "fontFamily": "'Montserrat', sans-serif"
+              },
+              {
+                "value": "Poppins",
+                "label": "Poppins",
+                "fontFamily": "'Poppins', sans-serif"
+              },
+              {
+                "value": "Raleway",
+                "label": "Raleway",
+                "fontFamily": "'Raleway', sans-serif"
+              },
+              {
+                "value": "Nunito",
+                "label": "Nunito",
+                "fontFamily": "'Nunito', sans-serif"
+              },
+              {
+                "value": "Work Sans",
+                "label": "Work Sans",
+                "fontFamily": "'Work Sans', sans-serif"
+              },
+              {
+                "value": "DM Sans",
+                "label": "DM Sans",
+                "fontFamily": "'DM Sans', sans-serif"
+              },
+              {
+                "value": "Manrope",
+                "label": "Manrope",
+                "fontFamily": "'Manrope', sans-serif"
+              },
+              {
+                "value": "Rubik",
+                "label": "Rubik",
+                "fontFamily": "'Rubik', sans-serif"
+              },
+              {
+                "value": "Source Sans Pro",
+                "label": "Source Sans 3",
+                "fontFamily": "'Source Sans Pro', sans-serif"
+              },
+              {
+                "value": "Playfair Display",
+                "label": "Playfair Display",
+                "fontFamily": "'Playfair Display', sans-serif"
+              },
+              {
+                "value": "Merriweather",
+                "label": "Merriweather",
+                "fontFamily": "'Merriweather', sans-serif"
+              },
+              {
+                "value": "Oswald",
+                "label": "Oswald",
+                "fontFamily": "'Oswald', sans-serif"
+              }
+            ],
+            "default": "site"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Layout",
+    "fields": [
+      {
+        "name": "open_links_new_tab",
+        "type": "toggle",
+        "label": "Open links in new tab",
+        "subLabel": "Use a new browser tab for banner, link, and button actions.",
+        "default": true
+      },
+      {
+        "name": "width_mode",
+        "type": "radio",
+        "label": "Width",
+        "subLabel": "Use a custom width or stretch across the available container.",
+        "options": [
+          {
+            "value": "custom",
+            "label": "Custom"
+          },
+          {
+            "value": "full",
+            "label": "Full Width"
+          }
+        ],
+        "default": "custom",
+        "fields": [
+          {
+            "name": "banner_width",
+            "type": "range",
+            "label": "Max width",
+            "subLabel": "Set the maximum banner width.",
+            "renderIf": "width_mode",
+            "renderIfValue": "custom",
+            "min": 280,
+            "max": 1200,
+            "step": 5,
+            "unit": "px",
+            "default": 785
+          }
+        ]
+      },
+      {
+        "name": "stretch_background",
+        "type": "toggle",
+        "label": "Stretch background",
+        "subLabel": "Scale image and video backgrounds to cover the banner.",
+        "renderIf": "background_type",
+        "renderIfOneOf": [
+          "image",
+          "video"
+        ],
+        "default": true
+      },
+      {
+        "name": "content_alignment",
+        "type": "select",
+        "label": "Alignment",
+        "subLabel": "Choose where content sits inside the banner.",
+        "options": [
+          {
+            "value": "top_left",
+            "label": "Left"
+          },
+          {
+            "value": "top_center",
+            "label": "Center"
+          },
+          {
+            "value": "top_right",
+            "label": "Right"
+          }
+        ],
+        "default": "top_left"
+      },
+      {
+        "name": "padding",
+        "type": "range",
+        "label": "Padding",
+        "subLabel": "Control the inside spacing on desktop.",
+        "min": 20,
+        "max": 120,
+        "step": 2,
+        "unit": "px",
+        "default": 40
+      },
+      {
+        "name": "element_visibility",
+        "type": "select",
+        "label": "Devices to display on",
+        "subLabel": "Show the banner on all devices or limit it by viewport.",
+        "options": [
+          {
+            "value": "all",
+            "label": "All Devices"
+          },
+          {
+            "value": "desktop",
+            "label": "Desktop Only"
+          },
+          {
+            "value": "mobile",
+            "label": "Mobile Only"
+          }
+        ],
+        "default": "all"
+      }
+    ]
+  }
+]

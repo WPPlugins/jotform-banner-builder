@@ -1,0 +1,23 @@
+{
+  "name": "@jotform/shared-components",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "source": "src/index.js",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles/variables": "./styles/_variables.scss"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "dependencies": {
+    "classnames": "^2.5.1",
+    "prop-types": "^15.8.1",
+    "@headlessui/react": "^2.2.0",
+    "react-color": "^2.19.3",
+    "react-datepicker": "9.0.0"
+  }
+}
